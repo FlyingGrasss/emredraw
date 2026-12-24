@@ -2,11 +2,13 @@
 
 Tarayıcıda çalışan, el çizimi görünümlü sonsuz beyaz tahta. Excalidraw'dan esinlenir; kodu bağımsızdır ve Excalidraw ile bağlantısı yoktur.
 
-Kurulum, derleme veya bağımlılık yoktur: `index.html` dosyasına çift tıklayın.
+Canlı: https://freedraw-amber.vercel.app
+
+Kurulum, derleme veya bağımlılık yoktur; yerelde `index.html` dosyasına çift tıklamak yeterlidir.
 
 ### YouTube için
 
-YouTube, çift tıklanarak açılan (`file://`) sayfalarda videoyu oynatmaz (hata 153). Bu klasörde yerel bir sunucu başlatıp `http://localhost:8080` adresini açın:
+YouTube, çift tıklanarak açılan (`file://`) sayfalarda videoyu oynatmaz (hata 153). Canlı sürümü (https://freedraw-amber.vercel.app) kullanın veya bu klasörde yerel bir sunucu başlatıp `http://localhost:8080` adresini açın:
 
 ```bash
 python -m http.server 8080 --bind 127.0.0.1

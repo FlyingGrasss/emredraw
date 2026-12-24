@@ -1880,7 +1880,7 @@
   // YouTube, kaynağı olmayan file:// sayfalarında oynatmayı reddeder (hata 153).
   const fromFile = location.protocol === 'file:';
   const ytMessage = fromFile
-    ? 'YouTube, çift tıklanarak açılan sayfada oynatılamıyor. README’deki “YouTube için” adımlarını izleyin.'
+    ? 'YouTube, çift tıklanarak açılan sayfada oynatılamıyor. freedraw-amber.vercel.app adresini kullanın.'
     : 'Geçerli bir YouTube bağlantısı girin.';
   bindUrlForm('ytForm', 'ytUrl', 'ytError', ytMessage, (value) => {
     const id = fromFile ? null : youTubeId(value);
