@@ -1,14 +1,14 @@
-# freedraw
+# emredraw
 
 Tarayıcıda çalışan, el çizimi görünümlü sonsuz beyaz tahta. Excalidraw'dan esinlenir; kodu bağımsızdır ve Excalidraw ile bağlantısı yoktur.
 
-Canlı: https://freedraw-amber.vercel.app
+Canlı: https://draw.emrebozkurt.com.tr
 
 Kurulum, derleme veya bağımlılık yoktur; yerelde `index.html` dosyasına çift tıklamak yeterlidir.
 
 ### YouTube için
 
-YouTube, çift tıklanarak açılan (`file://`) sayfalarda videoyu oynatmaz (hata 153). Canlı sürümü (https://freedraw-amber.vercel.app) kullanın veya bu klasörde yerel bir sunucu başlatıp `http://localhost:8080` adresini açın:
+YouTube, çift tıklanarak açılan (`file://`) sayfalarda videoyu oynatmaz (hata 153). Canlı sürümü (https://draw.emrebozkurt.com.tr) kullanın veya bu klasörde yerel bir sunucu başlatıp `http://localhost:8080` adresini açın:
 
 ```bash
 python -m http.server 8080 --bind 127.0.0.1
@@ -22,7 +22,7 @@ Diğer her şey çift tıklamayla çalışır.
 - **Araçlar:** dikdörtgen, eşkenar dörtgen, elips, ok, çizgi, serbest çizim, metin, görsel, silgi, fosforlu.
 - **Düzenleme:** seçme, taşıma, boyutlandırma, çoğaltma, gruplama, katman sırası, şeklin içine yazı, bükülebilir ok ve çizgi.
 - **Stil:** çizgi ve dolgu rengi, tarama deseni, kalınlık, kesikli çizgi, el çizimi düzeyi, köşeler, yazı tipi, opaklık.
-- **Dosyalar:** `.freedraw` olarak kaydetme ve açma, PNG indirme veya kopyalama, tarayıcıda otomatik kayıt.
+- **Dosyalar:** `.emredraw` olarak kaydetme ve açma, PNG indirme veya kopyalama, tarayıcıda otomatik kayıt.
 - **Üzerine çizme:** menüden görsel, PDF, YouTube videosu veya web sitesi açıp üstüne çizme. `K` ile içerik kullanılır.
 - **Perde:** ekranı karartıp taşınabilir bir pencere bırakır.
 

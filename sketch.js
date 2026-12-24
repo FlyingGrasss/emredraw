@@ -1,4 +1,4 @@
-/* freedraw — el çizimi görünümlü geometri üretimi. Tüm yollar öğenin (x, y) köşesine göredir. */
+/* emredraw — el çizimi görünümlü geometri üretimi. Tüm yollar öğenin (x, y) köşesine göredir. */
 window.Sketch = (() => {
   'use strict';
 

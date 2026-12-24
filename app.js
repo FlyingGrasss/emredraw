@@ -1,4 +1,4 @@
-/* freedraw — sonsuz tuval, seçim, geçmiş, dosyalar ve arayüz. */
+/* emredraw — sonsuz tuval, seçim, geçmiş, dosyalar ve arayüz. */
 (() => {
   'use strict';
 
@@ -10,7 +10,9 @@
   const panel = $('panel');
   const menu = $('menu');
 
-  const STORAGE_KEY = 'freedraw';
+  const STORAGE_KEY = 'emredraw';
+  // Uygulamanın eski adı; eski kayıtlar ve dosyalar açılmaya devam eder.
+  const OLD_NAME = 'freedraw';
   const SHAPES = ['rect', 'diamond', 'ellipse'];
   const LINES = ['line', 'arrow'];
   const TYPES = [...SHAPES, ...LINES, 'draw', 'text', 'image'];
@@ -718,7 +720,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...sceneData(committed), view, grid }));
       saveFailed = false;
     } catch (error) {
-      console.warn('[freedraw] Otomatik kayıt başarısız.', error);
+      console.warn('[emredraw] Otomatik kayıt başarısız.', error);
       if (!saveFailed) {
         toast('Tarayıcı deposu dolu. Çizimi menüden dosyaya kaydedin.', true);
       }
@@ -737,7 +739,7 @@
         used[el.fileId] = files[el.fileId];
       }
     }
-    return { type: 'freedraw', version: 1, background, elements: list, files: used };
+    return { type: 'emredraw', version: 1, background, elements: list, files: used };
   }
 
   // Dosyadan veya panodan gelen veri güvenilmezdir; yalnızca bilinen alanlar alınır.
@@ -796,8 +798,8 @@
 
   function readScene(text) {
     const data = JSON.parse(text);
-    if (data?.type !== 'freedraw' || !Array.isArray(data.elements)) {
-      throw new Error('freedraw verisi değil');
+    if (![STORAGE_KEY, OLD_NAME].includes(data?.type) || !Array.isArray(data.elements)) {
+      throw new Error('emredraw verisi değil');
     }
     for (const [id, src] of Object.entries(data.files ?? {})) {
       if (typeof src === 'string' && /^data:image\//.test(src) && !Object.hasOwn(files, id)) {
@@ -826,7 +828,7 @@
   function restore() {
     let text = null;
     try {
-      text = localStorage.getItem(STORAGE_KEY);
+      text = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(OLD_NAME);
       if (!text) {
         return;
       }
@@ -840,7 +842,7 @@
         Object.assign(view, { x: v.x, y: v.y, zoom: clamp(v.zoom, MIN_ZOOM, MAX_ZOOM) });
       }
     } catch (error) {
-      console.warn('[freedraw] Kayıtlı çizim okunamadı.', error);
+      console.warn('[emredraw] Kayıtlı çizim okunamadı.', error);
       toast('Kayıtlı çizim okunamadı.', true);
       try {
         // Okunamayan kaydın üzerine yazmadan önce bir kopyasını tut.
@@ -1587,13 +1589,13 @@
     const pad = (v) => String(v).padStart(2, '0');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `freedraw-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.${extension}`;
+    link.download = `emredraw-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.${extension}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   }
 
   function saveFile() {
-    download(new Blob([JSON.stringify(sceneData(elements))], { type: 'application/json' }), 'freedraw');
+    download(new Blob([JSON.stringify(sceneData(elements))], { type: 'application/json' }), 'emredraw');
   }
 
   async function openFile(file) {
@@ -1605,8 +1607,8 @@
       commit();
       zoomToFit();
     } catch (error) {
-      console.warn('[freedraw] Dosya açılamadı.', error);
-      toast('Bu dosya bir freedraw çizimi değil.', true);
+      console.warn('[emredraw] Dosya açılamadı.', error);
+      toast('Bu dosya bir emredraw çizimi değil.', true);
     }
   }
 
@@ -1671,7 +1673,7 @@
       const partial = backdrop.type && backdrop.type !== 'image';
       toast(`PNG ${toClipboard ? 'kopyalandı' : 'indirildi'}.${partial ? ' Arkadaki içerik dahil edilemez.' : ''}`);
     } catch (error) {
-      console.error('[freedraw] PNG aktarılamadı.', error);
+      console.error('[emredraw] PNG aktarılamadı.', error);
       toast('PNG oluşturulamadı.', true);
     }
   }
@@ -1700,7 +1702,7 @@
       const h = copy.height * scale;
       insert([newElement('image', { x: p.x - w / 2, y: p.y - h / 2 }, { w, h, fileId, opacity: 100 })]);
     } catch (error) {
-      console.warn('[freedraw] Görsel açılamadı.', error);
+      console.warn('[emredraw] Görsel açılamadı.', error);
       toast('Görsel açılamadı.', true);
     } finally {
       URL.revokeObjectURL(url);
@@ -1758,7 +1760,7 @@
     if (!file) {
       return;
     }
-    if (file.name.endsWith('.freedraw')) {
+    if (/\.(emredraw|freedraw)$/i.test(file.name)) {
       openFile(file);
     } else if (file.type === 'application/pdf') {
       loadBackdropFile(file, 'pdf');
@@ -1880,7 +1882,7 @@
   // YouTube, kaynağı olmayan file:// sayfalarında oynatmayı reddeder (hata 153).
   const fromFile = location.protocol === 'file:';
   const ytMessage = fromFile
-    ? 'YouTube, çift tıklanarak açılan sayfada oynatılamıyor. freedraw-amber.vercel.app adresini kullanın.'
+    ? 'YouTube, çift tıklanarak açılan sayfada oynatılamıyor. draw.emrebozkurt.com.tr adresini kullanın.'
     : 'Geçerli bir YouTube bağlantısı girin.';
   bindUrlForm('ytForm', 'ytUrl', 'ytError', ytMessage, (value) => {
     const id = fromFile ? null : youTubeId(value);
